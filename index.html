@@ -78,7 +78,7 @@ ol{padding-left:1.4em;margin:12px 0}[hidden]{display:none!important}
 <div class="row"><button id="s1" class="go" hidden>PDFを保存</button><button id="s2" hidden>画像を保存</button></div>
 <p class="note" id="lp">画像を長押し（パソコンは右クリック）しても保存できます。</p>
 <ol id="how"></ol><p id="dm" role="status" class="note"></p><div class="row"><button id="cl">閉じる</button></div></dialog>
-<script src="cats.js"></script>
+<script src="neko.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),MR='"M PLUS Rounded 1c"',KD='"Kaisei Decol"',ZM='"Zen Maru Gothic"',LL='Limelight';
@@ -163,7 +163,7 @@ let tm;const keep=()=>{clearTimeout(tm);tm=setTimeout(()=>put('st',{st,cur,sel})
 const mark=t=>{if(t&&t===busy)return;busy=t||'';hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()};
 // ---- 画面
 const pic=(id,u)=>new Promise((r,j)=>{const m=new Image;m.onload=()=>{pics[id]=m;r(m)};m.onerror=j;m.src=u});
-let rq;const paint=all=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(async()=>{const go=()=>{pc($('big'),cur,sel,cur==='d'?9:13);const h=$('th').children;for(let i=0;i<h.length;i++)if(all||i===sel)pc(h[i].firstChild,cur,i,cur==='d'?3:4)};go();if(await fonts()){all=true;go()}})};
+let rq;const paint=all=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(async()=>{const go=()=>{pc($('big'),cur,sel,cur==="d"||cur==="p"?14:20);const h=$('th').children;for(let i=0;i<h.length;i++)if(all||i===sel)pc(h[i].firstChild,cur,i,cur==='d'?3:4)};go();if(await fonts()){all=true;go()}})};
 const C=()=>st[cur].c[sel],N=(i,c)=>c.k==='full'?(T[cur].L?'L判の券':`${i+1}枚目`):c.k==='cover'?'表紙':c.k==='rule'?'注意書き':c.t||`券 ${i+1}`;
 const FL={t:'券の名前',b:'説明',name:'相手の名前',from:'あなたの名前',date:'日付',m:'何か月記念？',h:'上の英語'};
 function fields(){const c=C(),k=cur;if(c.k==='full')return[];if(k==='d')return['t','b','date','h'];if(c.k==='cover')return k==='a'?['t','b','date']:k==='b'?['m','date','t']:['t','name','from'];if(c.k==='rule')return k==='c'?['t','b']:['name','t','b'];return['t','b']}
