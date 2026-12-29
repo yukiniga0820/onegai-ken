@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>お願い券メーカー</title>
-<meta name="claude:search" content="お願い券・なんでも券を作るページ。子ども向けも入った7種類のデザインから選んで自分の写真やイラストを入れるか、自分でデザインした画像をそのまま券にし、券の名前や説明を書きかえて、コンビニで刷れるA4のPDFやL判の画像として保存する。くすんだピンクのカッティングマットの上に券が並ぶ見た目。クーポン、チケット、カップル券のテンプレート作成ツール。">
+<meta name="claude:search" content="お願い券・なんでも券を作るページ。誕生日や月記念日、家族、子ども向け、クリスマスなどの用途を選び、5種類のデザインから選ぶか、自分の画像を1枚ずつ入れて、券の名前や説明を書きかえて、コンビニで刷れるA4のPDFやL判の画像として保存する。くすんだピンクのカッティングマットの上に券が並ぶ見た目。クーポン、チケット、カップル券のテンプレート作成ツール。">
 <meta name="description" content="写真やイラストを入れて、コンビニで刷れるお願い券を作るページ">
 <meta property="og:title" content="お願い券メーカー"><meta property="og:description" content="写真やイラストを入れて、コンビニで刷れるお願い券を作るページ">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,11 +17,22 @@ h1{font-size:32px;line-height:1.1;margin:0 0 4px}header p{margin:0;color:var(--s
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);padding:8px 14px;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
-button[aria-pressed=true],button[aria-current=true]{border-color:var(--ink);background:var(--soft)}
+button[aria-pressed=true],button[aria-current]:not([aria-current=false]){border-color:var(--ink);background:var(--soft)}
 :focus-visible{outline:3px solid light-dark(#2f6fd6,#9cc3ff);outline-offset:2px}
 .go{background:var(--go);color:var(--goink);border-color:var(--go)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;max-width:1240px;margin:auto}
-nav button{flex:none}
+nav button{flex:1 1 0;max-width:300px;text-align:left;line-height:1.25;padding:8px 12px}nav small{display:block;font-weight:500;font-size:13px;color:var(--sub)}nav span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick{max-width:1240px;margin:auto;padding:24px 16px 48px}.pick h2{display:inline-block;background:var(--bg);padding:6px 16px;border-radius:99px;margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid button{display:grid;gap:10px;align-content:start;text-align:left;border-radius:16px;padding:12px;border-color:transparent;line-height:1.4}
+.grid button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}@media(hover:hover){.grid button:hover{border-color:var(--ink)}}
+.grid canvas{display:block;width:100%;height:auto;box-shadow:0 2px 8px #0003}.grid small{display:block;font-weight:500;font-size:14px;color:var(--sub)}
+.duo{display:block;position:relative;padding-bottom:16%}.duo canvas{width:82%}.duo canvas+canvas{position:absolute;right:0;bottom:0}
+.seg{display:flex;gap:8px;margin-bottom:18px}.seg span{display:inline-block}.seg button{flex:1 1 0;max-width:340px;min-height:56px;line-height:1.3}
+#cnt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}#cnt span{background:var(--bg);padding:4px 12px;border-radius:99px;font-size:14px}
+#cnt button{padding:6px 12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 main{background:var(--mat) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
 #in{max-width:1240px;margin:auto;padding:24px 16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 #big{display:block;width:100%;height:auto;box-shadow:0 10px 24px #0004;cursor:pointer}
@@ -43,15 +54,19 @@ input[type=range]{width:100%;height:32px;accent-color:var(--ink)}
 #bar .go{flex:1;max-width:420px}
 dialog{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0009}
-#out{display:block;max-width:100%;max-height:46vh;margin:12px auto;border:1px solid var(--rule)}
+#out{display:flex;gap:8px;margin:12px 0;overflow-x:auto;justify-content:safe center}#out img{display:block;flex:none;max-width:100%;max-height:42vh;border:1px solid var(--rule)}
 ol{padding-left:1.4em;margin:12px 0}[hidden]{display:none!important}
 @media(min-width:700px){#in{grid-template-columns:minmax(0,1fr) 320px;align-items:start}#th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#th button{width:auto}}
 @media(min-width:1000px){#in{grid-template-columns:minmax(0,1fr) 380px;gap:32px;padding-block:36px}}
 </style></head><body>
-<header><h1>お願い券メーカー</h1><p>写真や自分のデザインを入れて、コンビニで刷れる券にする</p></header>
-<nav id="tp" aria-label="デザイン"></nav>
-<main><div id="in">
-<section aria-label="券の見本"><canvas id="big" role="img" aria-label="選んでいる券"></canvas><p id="hint"></p><div id="th" aria-label="券を選ぶ"></div></section>
+<header><h1>お願い券メーカー</h1><p>用途を選んで、コンビニで刷れるお願い券を作る</p></header>
+<nav id="nv" aria-label="手順"></nav>
+<main>
+<section id="p1" class="pick" hidden><h2 tabindex="-1">何に使う？</h2><div id="us" class="grid"></div></section>
+<section id="p2" class="pick" hidden><h2 tabindex="-1">どうやって作る？</h2>
+<div class="seg" id="wy"><button data-w="t">デザインを選ぶ</button><button data-w="o"><span>自分で</span><span>1枚ずつカスタム</span></button></div><div id="ds" class="grid"></div></section>
+<div id="in" hidden>
+<section aria-label="券の見本"><canvas id="big" role="img" aria-label="選んでいる券"></canvas><p id="hint"></p><div id="cnt" role="group" aria-label="枚数"><span>枚数</span><button data-c="8">8枚</button><button data-c="16">16枚</button><button data-c="24">24枚</button></div><div id="th" aria-label="券を選ぶ"></div></section>
 <section id="pn" aria-label="券を編集">
 <h2 id="pt"></h2>
 <div id="art" style="display:grid;gap:12px">
@@ -71,10 +86,10 @@ ol{padding-left:1.4em;margin:12px 0}[hidden]{display:none!important}
 <div id="fd" style="display:grid;gap:12px"></div>
 <p id="msg" role="status"></p>
 <p class="note">入れた画像はこの端末の中だけで使い、どこにも送りません。</p>
-<div class="row"><button id="undo">ひとつ戻す</button><button id="rs">このデザインを最初に戻す</button></div>
+<div class="row"><button id="undo">ひとつ戻す</button><button id="rs">最初の内容に戻す</button></div>
 </section></div></main>
-<div id="bar"><button id="mk" class="go">印刷用ファイルを作る</button></div>
-<dialog id="dl" aria-labelledby="dt"><h2 id="dt">できあがり</h2><img id="out" alt="印刷用の見本">
+<div id="bar" hidden><button id="mk" class="go">印刷用ファイルを作る</button></div>
+<dialog id="dl" aria-labelledby="dt"><h2 id="dt">できあがり</h2><div id="out"></div>
 <div class="row"><button id="s1" class="go" hidden>PDFを保存</button><button id="s2" hidden>画像を保存</button></div>
 <p class="note" id="lp">画像を長押し（パソコンは右クリック）しても保存できます。</p>
 <ol id="how"></ol><p id="dm" role="status" class="note"></p><div class="row"><button id="cl">閉じる</button></div></dialog>
@@ -83,88 +98,105 @@ ol{padding-left:1.4em;margin:12px 0}[hidden]{display:none!important}
 {
 const $=i=>document.getElementById(i),MR='"M PLUS Rounded 1c"',KD='"Kaisei Decol"',ZM='"Zen Maru Gothic"',LL='Limelight',MP='"Mochiy Pop One"';
 const PAL=['#7D8FA9','#B58A93','#8C6F5E','#6F8F87','#A9808F','#5F7F9E','#B98363','#6B6A8E'],PC=['#E39A8B','#8FB59A','#E3B45F','#7FA8C4','#C49AB8','#9DB26A','#DE9A6A','#7DB3AE'];
+const PX=['#2F5D50','#A8433F','#B08A45','#3F6F62','#8C3B45','#4E6B52','#B5604E','#355E6B'];
 const PK=['#FF8A7A','#FFB92E','#5BB8E8','#7CC46B','#F58FB5','#9B8CE0','#FF9F4D','#3FBFB0'],PT=['#E2523F','#D07E00','#1F86C2','#4A9A38','#DB4C84','#6F5CCB','#DE6A0C','#14897C'];
 const q=(k,t,b,n)=>({k,t,b,art:n?{k:'cat',n}:null});
 const RULES='使えるのは1枚につき1回まで\nまとめ使いは要相談\n転売、悪用は禁止\n悲しいお願いは無効です';
-// 初期データ。k: cover=表紙 rule=注意書き ''=券
+// 初期データ。k: cover=表紙 rule=注意書き ""=券
+const CN=[1,2,4,6,9,10,14,16];
+// 用途。d=最初に選ばれるデザイン ft=表紙の下の欄(date/m/names) kid=ひらがな nm=「専用の券です」の行。c=表紙・注意書き・券14枚
 const T={
-a:{n:'誕生日',c:[q('cover','Happy Birthday','TICKET',1),q('rule','使用上の注意',RULES),q('','カフェおごる券','好きなドリンク1杯。\nサイズアップもトッピングも\n今日は遠慮なしで！',4),q('','駆けつける券','さみしい、しんどい、\nなんか会いたい。\n理由はなんでもOKです。',6),q('','仲直り券','けんかしたら出してください。\nどっちが悪くても、\nこれで終わりにします。',15),q('','お迎え行く券','雨の日、遅い日、\n荷物が多い日に。\n駅まで迎えに行きます。',2),q('','ごはん作る券','食べたいものを\nリクエストしてください。\n洗い物もこっちでやります。',14),q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n使いどころは慎重に！',9)]},
-w:{n:'書きこみ用',c:[1,2,4,6,9,10,14,16].map(n=>q('','','',n))},
-b:{n:'月記念日',c:[q('cover','ふたりの月記念日','',3),q('rule','ご利用案内',RULES),q('','行き先おまかせ券','次のデートの行き先を\n決めていい券。\n文句は言いません。',6),q('','スマホさわらん券','2時間、スマホは\nカバンの中。\nあなただけ見ます。',10),q('','ぎゅーする券','長さは自由。\n外でも、\nちょっとだけなら可。',11),q('','写真とろう券','今日は恥ずかしがらずに\nいっぱい撮る日。\n変顔も1枚つき。',14),q('','好きなとこ言う券','あなたの好きなところを\n10個言います。\n照れても止まりません。',7),q('','来月も一緒券','次の記念日の予約券。\nこの券は\n使わなくても有効です。',16)]},
-c:{n:'家族',c:[q('cover','いつもありがとう券','',9),q('rule','つかいかた','使いたいときに、この券を渡してください\n1枚で1回使えます\n期限はありません。ずっと有効です\n遠慮はなしでお願いします\n使い切ったら、また作ります'),q('','肩もみ券','15分たっぷり。\n強さはその場で\n注文してください。',10),q('','家事かわる券','皿洗い、洗濯、掃除。\nどれかひとつ、\n今日はやります。',5),q('','スマホ教える券','何回聞いても\nおこりません。\n写真の整理もOK。',3),q('','買い物つきあう券','荷物は全部持ちます。\nゆっくり見て\n大丈夫です。',6),q('','ごはん行こう券','お店選びと予約は\nまかせてください。\nもちろんごちそうします。',4),q('','声きかせて券','用事がなくても\n電話します。\n話し相手になります。',11)]},
-k:{n:'こども：おてつだい',c:[q('cover','おてつだいけん','',9),q('rule','つかいかた','つかいたいときに この けんを わたしてね\n1まいで 1かい つかえるよ\nつかったら ほしを ぬってね\nいそがしいときは「あとでね」も OK\nなくなったら また つくるね'),q('','かたたたきけん','かたを 50かい\nトントンするよ。\nつよさも きいてね。',10),q('','おさらはこぶけん','ごはんの おさらを\nはこんで\nかたづけるよ。',6),q('','おかたづけけん','おもちゃを ぜんぶ\nじぶんで\nかたづけるよ。',5),q('','いっしょにおつかいけん','かいものに\nついていって\nにもつを もつよ。',3),q('','ぎゅーっけん','ぎゅーって するよ。\n10びょう\nかぞえてね。',11),q('','','',4)]},
-h:{n:'こども：ごほうび',c:[q('cover','ごほうびけん','',16),q('rule','つかいかた','つかいたいときに この けんを わたしてね\n1まいで 1かい つかえるよ\nつかったら ほしを ぬってね\nいつ つかうかは そうだんしてね\nがんばったら また もらえるよ'),q('','よふかしけん','いつもより\n30ぷん おそくまで\nおきていて いいよ。',2),q('','おやつえらぶけん','すきな おやつを\nひとつ\nえらんで いいよ。',14),q('','ゲームけん','ゲームを\n30ぷん おまけ\nするよ。',9),q('','ばんごはんきめるけん','きょうの\nばんごはんを\nきめて いいよ。',4),q('','ひとりじめけん','30ぷん ふたりだけで\nすきな あそびを\nしよう。',11),q('','','',3)]},
-o:{n:'自分のデザイン（8枚）',own:1,c:Array.from({length:8},()=>q('full','',''))},
-p:{n:'自分のデザイン（L判）',own:1,L:1,c:[q('full','','')]},
-d:{n:'クリスマス1枚',L:1,c:[q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n使いどころは慎重に！',1)]}};
-const fresh=k=>({f:k==='d'?{date:'2026.12.25'}:{},c:JSON.parse(JSON.stringify(T[k].c))});
-let st=Object.fromEntries(Object.keys(T).map(k=>[k,fresh(k)])),cur='a',sel=2,imgs={},pics={},hist=[],busy='';
-const size=k=>T[k].L?[127,89]:[86,60];
+a:{n:'誕生日',s:'恋人や友だちに',d:'a',ft:'date',nm:1,c:[q('cover','Happy Birthday','TICKET',1),q('rule','使用上の注意',RULES),q('','カフェおごる券','好きなドリンク1杯。\nサイズアップもトッピングも\n今日は遠慮なしで！',4),q('','駆けつける券','さみしい、しんどい、\nなんか会いたい。\n理由はなんでもOKです。',6),q('','仲直り券','けんかしたら出してください。\nどっちが悪くても、\nこれで終わりにします。',15),q('','お迎え行く券','雨の日、遅い日、\n荷物が多い日に。\n駅まで迎えに行きます。',2),q('','ごはん作る券','食べたいものを\nリクエストしてください。\n洗い物もこっちでやります。',14),q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n使いどころは慎重に！',9),q('','1日王様券','今日はあなたが王様。\nわがままは\nだいたい通ります。',16),q('','マッサージ券','15分しっかりほぐします。\n寝てしまっても\nそのまま続けます。',10),q('','ラーメンおごる券','行きたいお店へどうぞ。\n替え玉と煮卵も\nつけていいです。',3),q('','アイスおごる券','暑い日も寒い日も。\nいちばん高いやつを\n選んで大丈夫です。',11),q('','映画おごる券','見たい映画を選んでください。\nポップコーンつき。\n感想は聞かせてね。',5),q('','ドライブ券','行き先はおまかせ。\n運転と音楽は\nこっちで用意します。',7),q('','デートプラン券','1日まるごと考えます。\n当日は\nついてくるだけでOK。',1),q('','朝起こす券','絶対に遅れたくない朝に。\n起きるまで\n電話をかけ続けます。',15)]},
+b:{n:'月記念日',s:'ふたりの記念日に',d:'b',ft:'m',nm:1,c:[q('cover','ふたりの月記念日','',3),q('rule','ご利用案内',RULES),q('','行き先おまかせ券','次のデートの行き先を\n決めていい券。\n文句は言いません。',6),q('','スマホさわらん券','2時間、スマホは\nカバンの中。\nあなただけ見ます。',10),q('','ぎゅーする券','長さは自由。\n外でも、\nちょっとだけなら可。',11),q('','写真とろう券','今日は恥ずかしがらずに\nいっぱい撮る日。\n変顔も1枚つき。',14),q('','好きなとこ言う券','あなたの好きなところを\n10個言います。\n照れても止まりません。',7),q('','来月も一緒券','次の記念日の予約券。\nこの券は\n使わなくても有効です。',16),q('','甘えたい券','今日は甘える日。\n理由は聞かずに\nよしよしします。',2),q('','手料理券','好きなごはんを\n作ります。\n味の感想は優しめで。',4),q('','寝落ち電話券','眠くなるまで\nつきあいます。\n先に寝てもOK。',9),q('','映画いっしょ券','見たいものを\n選んでいい券。\n寝たらごめんね。',5),q('','おそろい券','おそろいを\nひとつ選びに行こう。\n小さいものでもOK。',1),q('','手紙書く券','ちゃんと手書きで\n書きます。\n便せん1枚以上。',3),q('','仲直り券','出されたら\nすぐ仲直り。\nごめんねもセットで。',15),q('','一生のお願い券','ほんまに聞いてほしい\nときだけ。\n全力で応えます。',6)]},
+c:{n:'家族',s:'お父さんお母さん、おじいちゃんおばあちゃんに',d:'c',ft:'names',c:[q('cover','いつもありがとう券','',9),q('rule','つかいかた','使いたいときに、この券を渡してください\n1枚で1回使えます\n期限はありません。ずっと有効です\n遠慮はなしでお願いします\n使い切ったら、また作ります'),q('','肩もみ券','15分たっぷり。\n強さはその場で\n注文してください。',10),q('','家事かわる券','皿洗い、洗濯、掃除。\nどれかひとつ、\n今日はやります。',5),q('','スマホ教える券','何回聞いても\nおこりません。\n写真の整理もOK。',3),q('','買い物つきあう券','荷物は全部持ちます。\nゆっくり見て\n大丈夫です。',6),q('','ごはん行こう券','お店選びと予約は\nまかせてください。\nもちろんごちそうします。',4),q('','声きかせて券','用事がなくても\n電話します。\n話し相手になります。',11),q('','お風呂そうじ券','すみずみまで\nみがきます。\n一番風呂もどうぞ。',7),q('','車だします券','病院でも買い物でも。\n行きも帰りも\nおまかせください。',2),q('','朝ごはん券','ゆっくり寝ていてください。\nできたら\n起こしに行きます。',14),q('','お茶いれる券','あったかいお茶と\n甘いものを\n持っていきます。',9),q('','写真とろう券','家族みんなで1枚。\n印刷して\n渡しに行きます。',1),q('','なんにもしない券','今日は座っていてください。\n家のことは\n全部やっておきます。',16),q('','昔の話きかせて券','若いころの話が\n聞きたいです。\n同じ話でも聞きます。',3),q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n気軽に使ってください。',15)]},
+k:{n:'こども：おてつだい',s:'子どもからおうちの人へ',d:'k',ft:'names',kid:1,c:[q('cover','おてつだいけん','',9),q('rule','つかいかた','つかいたいときに この けんを わたしてね\n1まいで 1かい つかえるよ\nつかったら しるしを つけてね\nいそがしいときは「あとでね」も OK\nなくなったら また つくるね'),q('','かたたたきけん','かたを 50かい\nトントンするよ。\nつよさも きいてね。',10),q('','おさらはこぶけん','ごはんの おさらを\nはこんで\nかたづけるよ。',6),q('','おかたづけけん','おもちゃを ぜんぶ\nじぶんで\nかたづけるよ。',5),q('','いっしょにおつかいけん','かいものに\nついていって\nにもつを もつよ。',3),q('','ぎゅーっけん','ぎゅーって するよ。\n10びょう\nかぞえてね。',11),q('','','',4),q('','おふろそうじけん','あわあわで\nゴシゴシ\nあらうよ。',7),q('','せんたくものけん','タオルを\nきれいに\nたたむよ。',2),q('','くつならべけん','げんかんの くつを\nぜんぶ\nそろえるよ。',1),q('','おみずやりけん','おはなに\nおみずを\nあげてくるよ。',14),q('','ひとりでおきるけん','あした じぶんで\nおきて\nきがえるよ。',15),q('','にがおえけん','にこにこの かおを\nかいて\nプレゼントするよ。',16),q('','おもしろいことけん','へんがおか\nダンスで\nわらわせるよ。',9),q('','なんでもけん','できることを\nなんでも ひとつ\nするよ。',4)]},
+h:{n:'こども：ごほうび',s:'おうちの人から子どもへ',d:'h',ft:'names',kid:1,crown:1,c:[q('cover','ごほうびけん','',16),q('rule','つかいかた','つかいたいときに この けんを わたしてね\n1まいで 1かい つかえるよ\nつかったら しるしを つけてね\nいつ つかうかは そうだんしてね\nがんばったら また もらえるよ'),q('','よふかしけん','いつもより\n30ぷん おそくまで\nおきていて いいよ。',2),q('','おやつえらぶけん','すきな おやつを\nひとつ\nえらんで いいよ。',14),q('','ゲームけん','ゲームを\n30ぷん おまけ\nするよ。',9),q('','ばんごはんきめるけん','きょうの\nばんごはんを\nきめて いいよ。',4),q('','ひとりじめけん','30ぷん ふたりだけで\nすきな あそびを\nしよう。',11),q('','','',3),q('','えほんもう1さつけん','ねるまえに\nもう1さつ\nよんであげるよ。',10),q('','どうがもう1ぽんけん','すきな どうがを\nもう1ぽん\nみて いいよ。',5),q('','こうえんけん','すきな こうえんに\nいっしょに\nいこう。',6),q('','おかしづくりけん','いっしょに\nクッキーを\nつくろう。',1),q('','おもちゃおふろけん','おふろに\nおもちゃを 3つ\nもっていけるよ。',7),q('','おてつだいおやすみけん','きょうの\nおてつだいは\nおやすみで いいよ。',15),q('','アイスけん','すきな アイスを\nひとつ\nかいに いこう。',16),q('','なんでもけん','できることを\nなんでも ひとつ\nかなえるよ。',9)]},
+x:{n:'クリスマス',s:'プレゼントに添えて',d:'a',ft:'date',nm:1,hat:1,c:[q('cover','Merry Christmas','TICKET',1),q('rule','使用上の注意',RULES),q('','ケーキえらぶ券','どれでも好きなのを。\nいちごが多いほうを\n先に選んでいいです。',4),q('','イルミネーション券','寒くても行きます。\nあったかい飲み物は\nこっちが買います。',7),q('','チキンおごる券','骨つきでも\n骨なしでも。\n好きなだけどうぞ。',14),q('','サンタ券','ほしいものを\nひとつ教えてください。\nできる範囲で届けます。',9),q('','こたつから出ない券','みかんも飲み物も\n全部運びます。\n動かなくてOK。',10),q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n使いどころは慎重に！',16),q('','手をあたためる券','冷たい手は\nすぐに出してください。\nポケットも貸します。',11),q('','鍋パーティー券','具材も後片づけも\nおまかせください。\nしめも選べます。',5),q('','映画の夜券','お菓子つきで\n1本いっしょに見ます。\n作品はおまかせします。',3),q('','写真とろう券','ツリーの前で1枚。\n撮り直しは\n何回でもOK。',1),q('','お迎え行く券','寒い夜に。\nカイロを持って\n迎えに行きます。',6),q('','初もうで券','新しい年も一番に。\nおみくじ代は\nこっちが出します。',2),q('','二度寝券','冬の朝に。\nあと30分、\n静かにしておきます。',15),q('','来年も一緒券','来年のクリスマスの\n予約券。\nキャンセルできません。',14)]},
+w:{n:'自由に書きこむ',s:'文字は手書きで。何にでも使える',d:'a',ft:'date',c:Array.from({length:16},(_,i)=>q('','','',CN[i%8]))}};
+const TL=[q('','なんでも券','できる範囲で、\nなんでもひとつ聞きます。\n使いどころは慎重に！',1)];
+// デザイン
+const DS={a:['くすみカラー','白い枠と大きい文字'],b:['きっぷ','レトロな切符ふう'],c:['ふんわり','明るい色と波のふち'],k:['みずたま','ポップではっきり'],h:['ひかり','にぎやかで目立つ']};
+const cp=x=>JSON.parse(JSON.stringify(x));
+// 作品の名前は「用途-作り方」。作り方 t=デザインを選ぶ o=1枚ずつカスタム L=L判に1枚 d=クリスマスのL判カード
+const how=k=>k[2],use=k=>T[k[0]],own=k=>'oL'.includes(how(k)),big1=k=>'Ld'.includes(how(k));
+const fresh=k=>{const m=how(k),t=use(k);if(m==='L')return{f:{},n:1,c:[q('full','','')]};if(m==='d')return{f:{date:'2026.12.25'},n:1,c:cp(TL)};
+ if(m==='o')return{f:{},n:16,c:Array.from({length:24},(_,i)=>q('full',t.c[i]?.t||'',''))};
+ return{d:t.d,f:{},n:16,c:cp([...t.c,...Array.from({length:8},(_,i)=>q('','','',CN[i]))])}};
+let st={},cur='a-t',sel=2,step=1,way='t',imgs={},pics={},hist=[],busy='';
+const pj=k=>st[k]??=fresh(k),sty=k=>how(k)==='t'?pj(k).d:how(k);
+const size=k=>big1(k)?[127,89]:[86,60];
 // 画像を入れる枠（mm）
-function slot(k,c){if(c.k==='full')return[0,0,...size(k)];if(k==='d')return[76,42,36,36];if(c.k==='rule')return null;
- const kd=k==='k'||k==='h';if(kd)return c.k?[29.5,24,27,24]:[52.5,23,27,25];if(c.k==='cover')return k==='b'?[41,29.5,25,20]:k==='c'?[29.5,24.5,27,23.5]:[29.5,26,27,22];
- return k==='b'?[62,24.8,19.5,16.6]:k==='c'?[54,24,26,24]:[53.5,22.5,26,26]}
+function slot(k,c){const s=sty(k);if(c.k==='full')return[0,0,...size(k)];if(s==='d')return[76,42,36,36];if(c.k==='rule')return null;
+ if(s==='k'||s==='h')return c.k?[29.5,24,27,24]:[52.5,23,27,25];if(c.k==='cover')return s==='b'?use(k).ft==='m'?[41,29.5,25,20]:[40.5,24,25,22]:s==='c'?[29.5,24.5,27,23.5]:[29.5,26,27,22];
+ return s==='b'?[62,24.8,19.5,16.6]:s==='c'?[54,24,26,24]:[53.5,22.5,26,26]}
 // ---- 描画。単位はmm、Sは1mmあたりのpx
 let g,S,OX,OY,pr=false;const X=v=>(OX+v)*S,Y=v=>(OY+v)*S;
 const box=(x,y,w,h,fill,line,lw=.35,r=0,dash)=>{g.beginPath();g.roundRect(X(x),Y(y),w*S,h*S,r*S);if(fill){g.fillStyle=fill;g.fill()}if(line){g.strokeStyle=line;g.lineWidth=lw*S;g.setLineDash(dash?[1.4*S,1*S]:[]);g.stroke();g.setLineDash([])}};
 const ln=(x,y,x2,y2,c,lw=.28,dash)=>{g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x2),Y(y2));g.strokeStyle=c;g.lineWidth=lw*S;g.setLineDash(dash?[1.4*S,1*S]:[]);g.stroke();g.setLineDash([])};
 const need=new Set;
-function tx(s,x,y,pt,c,f,w,o={}){if(!s)return;need.add(`${w} 20px ${f}\u0000${s}`);let z=pt*.3528;const F=()=>g.font=`${w} ${z*S}px ${f},"Hiragino Maru Gothic ProN",sans-serif`;F();
+function tx(s,x,y,pt,c,f,w,o={}){if(!s)return;need.add(`${w} 20px ${f}\u0000${s}`);if(o.fit){g.font=`${w} ${pt*.3528*S}px ${f},"Hiragino Maru Gothic ProN",sans-serif`;const m=Math.max(...s.split('\n').map(l=>g.measureText(l).width/S));if(m>o.wrap)pt=Math.max(pt*.82,pt*o.wrap/m-.02)}let z=pt*.3528;const F=()=>g.font=`${w} ${z*S}px ${f},"Hiragino Maru Gothic ProN",sans-serif`;F();
  g.fillStyle=c;g.textAlign=o.al||'left';g.textBaseline='middle';
  if(!o.wrap&&o.max){const m=g.measureText(s).width/S;if(m>o.max){z*=o.max/m;F()}g.fillText(s,X(x),Y(y));return}
  let L=[];for(const p of s.split('\n')){let a='';for(const ch of p){if(o.wrap&&a&&g.measureText(a+ch).width>o.wrap*S&&!'、。！？」'.includes(ch)){L.push(a);a=''}a+=ch}L.push(a)}
  let lh=z*(o.lh||1.5);if(o.h&&L.length*lh>o.h&&pt>5)return tx(s,x,y,pt-.5,c,f,w,o);
  L.forEach((l,i)=>g.fillText(l,X(x),Y(y+i*lh)))}
 function art(k,c){const r=slot(k,c),a=c.art;if(!r||!a)return;const[x,y,w,h]=r;
- if(a.k==='cat'){const p=pics['c'+a.n];if(!p)return;const e=Math.min(w/p.width,h/p.height)*(k==='d'||k==='h'?.88:1),W=p.width*e,H=p.height*e;const cx=x+(w-W)/2,cy=k==='d'||k==='h'?y+h-H:y+(h-H)/2;
-  g.drawImage(p,X(cx),Y(cy),W*S,H*S);if(k==='d')hat(cx+W*.35,cy+1.2);if(k==='h')crown(cx+W*.52,cy+H*.13);return}
+ if(a.k==='cat'){const p=pics['c'+a.n];if(!p)return;const ht=use(k).hat,up=ht||use(k).crown,e=Math.min(w/p.width,h/p.height)*(ht?c.k==='cover'?.7:.8:up?.88:1),W=p.width*e,H=p.height*e;const cx=x+(w-W)/2,cy=up?y+h-H:y+(h-H)/2;
+  g.drawImage(p,X(cx),Y(cy),W*S,H*S);if(ht)hat(cx+W*.35,cy+H*.05,W/40);else if(up)crown(cx+W*.52,cy+H*.13);return}
  const p=pics[a.id];if(!p)return;const fu=c.k==='full',fr=a.s==='free'||a.s==='fit',sq=a.s==='circle',D=Math.min(w,h),bx=sq?x+(w-D)/2:x,by=sq?y+(h-D)/2:y,bw=sq?D:w,bh=sq?D:h;
  const e=(fr?Math.min:Math.max)(bw/p.width,bh/p.height)*a.z,W=p.width*e,H=p.height*e;
  const mx=Math.abs(W-bw)/2||(fr?bw/3:0),my=Math.abs(H-bh)/2||(fr?bh/3:0);
  g.save();g.beginPath();sq?g.arc(X(bx+bw/2),Y(by+bh/2),bw/2*S,0,7):g.roundRect(X(bx),Y(by),bw*S,bh*S,fr||fu?0:2.5*S);g.clip();if(fu){g.fillStyle='#fff';g.fill()}
  g.drawImage(p,X(bx+(bw-W)/2+a.x*mx),Y(by+(bh-H)/2+a.y*my),W*S,H*S);g.restore();
  if(!fr&&!fu){g.beginPath();sq?g.arc(X(bx+bw/2),Y(by+bh/2),bw/2*S,0,7):g.roundRect(X(bx),Y(by),bw*S,bh*S,2.5*S);g.strokeStyle='#fff';g.lineWidth=.9*S;g.stroke()}}
-function hat(x,y){const u=.8;g.lineJoin='round';g.lineWidth=.42*S;g.strokeStyle='#4F4643';g.fillStyle='#C94F4A';g.beginPath();g.moveTo(X(x-8*u),Y(y));g.quadraticCurveTo(X(x-3*u),Y(y-8*u),X(x+2*u),Y(y-12*u));g.quadraticCurveTo(X(x+8*u),Y(y-6*u),X(x+9*u),Y(y));g.closePath();g.fill();g.stroke();
+function hat(x,y,u=.8){g.lineJoin='round';g.lineWidth=.42*S;g.strokeStyle='#4F4643';g.fillStyle='#C94F4A';g.beginPath();g.moveTo(X(x-8*u),Y(y));g.quadraticCurveTo(X(x-3*u),Y(y-8*u),X(x+2*u),Y(y-12*u));g.quadraticCurveTo(X(x+8*u),Y(y-6*u),X(x+9*u),Y(y));g.closePath();g.fill();g.stroke();
  box(x-10.5*u,y-2.2*u,22*u,4.8*u,'#fff','#4F4643',.42,2.4*u);g.beginPath();g.arc(X(x+2*u),Y(y-12.5*u),2.7*u*S,0,7);g.fillStyle='#fff';g.fill();g.stroke()}
 function star(x,y,R,fill,line,lw=.4){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?R*.5:R;g[i?'lineTo':'moveTo'](X(x+q*Math.cos(a)),Y(y+q*Math.sin(a)))}g.closePath();g.lineJoin='round';if(fill){g.fillStyle=fill;g.fill()}if(line){g.strokeStyle=line;g.lineWidth=lw*S;g.stroke()}}
 function crown(x,y){g.beginPath();[[-4.6,0],[-5.4,-5],[-2.6,-2.8],[0,-6.4],[2.6,-2.8],[5.4,-5],[4.6,0]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](X(x+a),Y(y+b)));g.closePath();g.lineJoin='round';g.fillStyle='#FFD23F';g.fill();g.strokeStyle='#4F4643';g.lineWidth=.42*S;g.stroke()}
-// こども用。k=水玉、h=放射状の光
-function kids(k,i,c,f){const C=PK[i],D=PT[i],I='#4A3F45',dots=[[8,3],[24,6],[41,2],[58,6],[75,3],[83,14],[2,17],[84,31],[2,34],[83,47],[3,50],[14,57],[31,55],[48,58],[65,55],[79,58]];
+const JP=s=>/[^\x20-\x7e]/.test(s);
+// 表紙の下の欄。x0〜x1の中に、贈る相手・日付・何か月かを入れる
+function foot(t,f,x0,x1,y,c,F,w){const W=x1-x0,m=(x0+x1)/2;
+ if(t==='names'){const h=W/2-2,n=h-9;tx(f.name,x0+n/2,y,10,c,F,w,{al:'center',max:n-1});ln(x0,y+2.4,x0+n,y+2.4,c);tx('へ',x0+n+1,y+.2,9,c,F,w);const a=m+2;tx(f.from,a+n/2,y,10,c,F,w,{al:'center',max:n-1});ln(a,y+2.4,a+n,y+2.4,c);tx('より',a+n+1,y+.2,9,c,F,w);return}
+ if(t==='m'){tx(f.m,x0+6,y,13,c,F,w,{al:'center',max:11});ln(x0,y+2.6,x0+12,y+2.6,c);tx('か月',x0+13,y+.2,10,c,F,w);tx(f.date||'20　　.　　.　　',x1,y+.2,10,c,F,w,{al:'right',max:W-26});return}
+ tx(f.date||'20　　　.　　　.　　　',m,y,10,c,F,w,{al:'center',max:W})}
+const ruleText=(k,c,f)=>(use(k).nm?`これは ${f.name||'＿＿＿＿＿＿'} 専用の券です\n`:'')+c.b;
+// 水玉(k)と、放射状の光(h)
+function pop(s,k,i,c,f){const kd=use(k).kid,P=PK,C=P[i%8],D=PT[i%8],I='#4A3F45',dots=[[8,3],[24,6],[41,2],[58,6],[75,3],[83,14],[2,17],[84,31],[2,34],[83,47],[3,50],[14,57],[31,55],[48,58],[65,55],[79,58]];
  g.save();g.beginPath();g.rect(X(0),Y(0),86*S,60*S);g.clip();box(0,0,86,60,C);
- if(k==='k'){g.fillStyle='#ffffff8c';for(const[x,y]of dots){g.beginPath();g.arc(X(x),Y(y),1.7*S,0,7);g.fill()}}
+ if(s==='k'){g.fillStyle='#ffffff8c';for(const[x,y]of dots){g.beginPath();g.arc(X(x),Y(y),1.7*S,0,7);g.fill()}}
  else{g.fillStyle='#ffffff4d';for(let a=0;a<12;a++){g.beginPath();g.moveTo(X(43),Y(30));for(const d of[0,1])g.lineTo(X(43+70*Math.cos((a*2+d)*Math.PI/12)),Y(30+70*Math.sin((a*2+d)*Math.PI/12)));g.fill()}}
  g.restore();box(5,5,76,50,'#fff',null,0,5);
- if(c.k==='cover'){for(const[x,y,R,n]of[[14,28,3.4,1],[20,40,2.4,2],[72,28,3.4,3],[66,40,2.4,4]])star(x,y,R,PK[(i+n)%8]);tx(c.t,43,16,23,D,MP,400,{al:'center',max:66});art(k,c);
-  tx(f.name,23.5,50,10,I,ZM,700,{al:'center',max:20});ln(13,52.4,34,52.4,I);tx('へ',35,50.2,9,I,ZM,700);tx(f.from,55.5,50,10,I,ZM,700,{al:'center',max:20});ln(45,52.4,66,52.4,I);tx('より',67,50.2,9,I,ZM,700);return}
- if(c.k==='rule'){tx(c.t,43,13.5,15,D,MP,400,{al:'center',max:66});tx(bl(c.b),11,23,9,I,ZM,700,{lh:1.75,wrap:66,h:29});return}
- if(c.t)tx(c.t,43,14.5,18,D,MP,400,{al:'center',max:66});else{box(9,8.5,54,11.5,'#fff',C,.6,2);tx('けん',65,14.6,15,D,MP,400)}
- if(c.b)tx(c.b,10,27.5,10,I,ZM,700,{lh:1.5,wrap:41,h:17});else for(const y of[29,35.5,42])ln(10,y,50,y,C,.3);
- art(k,c);star(13.6,49.2,3.6,'#fff',C,.5);tx('つかったら ぬってね',18.8,49.6,7.5,I,ZM,700)}
+ if(c.k==='cover'){for(const[x,y,R,n]of[[14,28,3.4,1],[20,40,2.4,2],[72,28,3.4,3],[66,40,2.4,4]])star(x,y,R,P[(i+n)%8]);tx(c.t,43,c.b?13.5:16,c.b?20:23,D,MP,400,{al:'center',max:66});if(c.b)tx(c.b,43,20.8,11,D,MP,400,{al:'center',max:60});art(k,c);foot(use(k).ft,f,13,73,50,I,ZM,700);return}
+ if(c.k==='rule'){tx(c.t,43,13.5,15,D,MP,400,{al:'center',max:66});tx(bl(ruleText(k,c,f)),11,23,9,I,ZM,700,{lh:1.75,wrap:66,h:29});return}
+ if(c.t)tx(c.t,43,14.5,18,D,MP,400,{al:'center',max:66});else{box(9,8.5,54,11.5,'#fff',C,.6,2);tx(kd?'けん':'券',65,14.6,15,D,MP,400)}
+ if(c.b)tx(c.b,10,27.5,10,I,ZM,700,{lh:1.5,wrap:41,h:17,fit:1});else for(const y of[29,35.5,42])ln(10,y,50,y,C,.3);
+ art(k,c);star(13.6,49.2,3.6,'#fff',C,.5);tx(kd?'つかったら ぬってね':'使ったら塗ってね',18.8,49.6,7.5,I,ZM,700)}
 const bl=s=>s.split('\n').filter(Boolean).map(l=>'・'+l).join('\n');
-function draw(k,i){const c=st[k].c[i],f=st[k].f,W='#fff';
- if(c.k==='full'){if(c.art&&pics[c.art.id])art(k,c);else if(!pr){const[w,h]=size(k);box(0,0,w,h,W);box(3,3,w-6,h-6,null,'#a98791',.4,2,1);tx('ここに画像を入れる',w/2,h/2,13,'#6d5860',MR,800,{al:'center'})}return}
- if(k==='a'||k==='w'){const bg=PAL[i];box(0,0,86,60,bg);box(3,3,80,54,null,W,.5);
-  if(c.k==='cover'){tx(c.t,43,14,21,W,LL,400,{al:'center',max:74});tx(c.b,43,22,14,W,LL,400,{al:'center',max:70});art(k,c);if(f.date)tx(f.date,43,52,10,W,MR,500,{al:'center',max:70});else{box(25,49.3,36,5.2,W);tx('20',27,52.1,9,bg,MR,500);tx('.',40,52.1,9,bg,MR,500);tx('.',50,52.1,9,bg,MR,500)}return}
-  if(c.k==='rule'){tx(c.t,43,12.5,15,W,MR,800,{al:'center',max:70});tx('・これは',10,23,9,W,MR,500);f.name?tx(f.name,37,23,10,W,MR,800,{al:'center',max:26}):box(24,20.2,26,5.4,W);tx('専用の券です',51.5,23,9,W,MR,500);tx(bl(c.b),10,28.6,9,W,MR,500,{lh:1.55,wrap:67,h:26});return}
-  if(c.t)tx(c.t,8,13.8,20,W,MR,800,{max:70});else{box(8,8,58,12,W,null,0,1.6);tx('券',67.5,14.2,20,W,MR,800)}
-  if(c.b)tx(c.b,8,24.5,9,W,MR,500,{lh:1.5,wrap:45,h:24});else{box(8,23,43,24.5,W,null,0,1.6);ln(10,30.5,49,30.5,bg);ln(10,38,49,38,bg)}
-  art(k,c);tx(`No.${String(k==='w'?i+1:i-1).padStart(2,0)}`,8,52.2,7.5,W,MR,500);tx('使用回数 1回',21.5,52.2,7.5,W,MR,500);tx('使ったら',74,52.2,7.5,W,MR,500,{al:'right'});box(75.2,50.3,3.6,3.6,null,W,.35)}
- else if(k==='k'||k==='h')kids(k,i,c,f);
- else if(k==='b'){const R='#C8553D',I='#4A3B35';box(0,0,86,60,'#FBF4E3','#D9CBB0',.18);box(0,0,20,60,R);ln(20,1,20,59,'#FBF4E3',.6,1);
-  g.save();g.translate(X(10),Y(30));g.rotate(-Math.PI/2);const o=[OX,OY];OX=OY=0;tx('KINENBI TICKET',0,0,12,'#FBF4E3',LL,400,{al:'center'});[OX,OY]=o;g.restore();
+function draw(k,i){const p=pj(k),c=p.c[i],f=p.f,W='#fff',s=sty(k),U=use(k),kd=U.kid,no=k[0]==='w'?i+1:i-1,No=`No.${String(no).padStart(2,0)}`;
+ if(c.k==='full'){if(c.art&&pics[c.art.id])art(k,c);else if(!pr){const[w,h]=size(k);box(0,0,w,h,W);box(3,3,w-6,h-6,null,'#a98791',.4,2,1);tx('ここに画像を入れる',w/2,h/2-(c.t?4:0),13,'#6d5860',MR,800,{al:'center'});if(c.t)tx('例：'+c.t,w/2,h/2+5,10,'#6d5860',MR,500,{al:'center',max:w-14})}return}
+ if(s==='a'){const bg=(k[0]==='x'?PX:PAL)[i%8];box(0,0,86,60,bg);box(3,3,80,54,null,W,.5);
+  if(c.k==='cover'){tx(c.t,43,14,21,W,JP(c.t)?MR:LL,JP(c.t)?800:400,{al:'center',max:74});tx(c.b,43,22,14,W,JP(c.b)?MR:LL,JP(c.b)?800:400,{al:'center',max:70});art(k,c);if(U.ft!=='date')foot(U.ft,f,12,74,52,W,MR,800);else if(f.date)tx(f.date,43,52,10,W,MR,500,{al:'center',max:70});else{box(25,49.3,36,5.2,W);tx('20',27,52.1,9,bg,MR,500);tx('.',40,52.1,9,bg,MR,500);tx('.',50,52.1,9,bg,MR,500)}return}
+  if(c.k==='rule'){tx(c.t,43,12.5,15,W,MR,800,{al:'center',max:70});let y=23;if(U.nm){tx('・これは',10,23,9,W,MR,500);f.name?tx(f.name,37,23,10,W,MR,800,{al:'center',max:26}):box(24,20.2,26,5.4,W);tx('専用の券です',51.5,23,9,W,MR,500);y=28.6}tx(bl(c.b),10,y,9,W,MR,500,{lh:1.55,wrap:67,h:54-y});return}
+  if(c.t)tx(c.t,8,13.8,20,W,MR,800,{max:70});else{box(8,8,kd?52:58,12,W,null,0,1.6);tx(kd?'けん':'券',kd?62:67.5,14.2,20,W,MR,800,{max:16})}
+  if(c.b)tx(c.b,8,24.5,9,W,MR,500,{lh:1.5,wrap:45,h:24,fit:1});else{box(8,23,43,24.5,W,null,0,1.6);ln(10,30.5,49,30.5,bg);ln(10,38,49,38,bg)}
+  art(k,c);tx(No,8,52.2,7.5,W,MR,500);tx(kd?'つかえるのは 1かい':'使用回数 1回',21.5,52.2,7.5,W,MR,500);tx(kd?'つかったら':'使ったら',74,52.2,7.5,W,MR,500,{al:'right'});box(75.2,50.3,3.6,3.6,null,W,.35)}
+ else if(s==='k'||s==='h')pop(s,k,i,c,f);
+ else if(s==='b'){const R='#C8553D',I='#4A3B35';box(0,0,86,60,'#FBF4E3','#D9CBB0',.18);box(0,0,20,60,R);ln(20,1,20,59,'#FBF4E3',.6,1);
+  g.save();g.translate(X(10),Y(30));g.rotate(-Math.PI/2);const o=[OX,OY];OX=OY=0;tx({b:'KINENBI TICKET',a:'BIRTHDAY TICKET',x:'CHRISTMAS TICKET'}[k[0]]||'SPECIAL TICKET',0,0,12,'#FBF4E3',LL,400,{al:'center'});[OX,OY]=o;g.restore();
   box(23,3,60,54,null,R,.28);
-  if(c.k==='cover'){tx(c.t,53,11,11,R,KD,700,{al:'center',max:54});tx(f.m||'',40,22,28,I,KD,700,{al:'center',max:20});if(!f.m)ln(31,27.5,49,27.5,I,.35);tx('か月',51,22,24,I,KD,700);art(k,c);tx(f.date?f.date+' 発行':'20　　 .　　 .　　 発行',53,53,8.5,I,KD,400,{al:'center',max:54});return}
-  if(c.k==='rule'){tx(c.t,53,10.5,14,R,KD,700,{al:'center',max:52});tx('・これは',26,20.5,8.3,I,KD,400);f.name?tx(f.name,49.5,20.5,9.5,I,KD,700,{al:'center',max:20}):ln(39.5,22.5,59.5,22.5,I);tx('専用の券です',61,20.5,8.3,I,KD,400);tx(bl(c.b),26,26,8.3,I,KD,400,{lh:1.6,wrap:54,h:28});return}
-  tx(`No.${String(i-1).padStart(2,0)}`,27,8,8,R,KD,700);tx('1回かぎり有効',81,8,8,R,KD,700,{al:'right'});
-  if(c.t)tx(c.t,27,17,17,I,KD,700,{max:54});else{ln(27,21,73,21,I);tx('券',74.5,17,17,I,KD,700)}ln(27,23.5,81,23.5,R,.25,1);
-  if(c.b)tx(c.b,27,28.5,8.5,I,KD,400,{lh:1.6,wrap:34,h:26});else for(const y of[33,40,47])ln(27,y,59,y,I,.2);
-  art(k,c);g.beginPath();g.arc(X(70.5),Y(49),6.3*S,0,7);g.strokeStyle=R;g.lineWidth=.32*S;g.setLineDash([1.2*S,.8*S]);g.stroke();g.setLineDash([]);tx('使用',70.5,47.6,5.8,R,KD,700,{al:'center'});tx('スタンプ',70.5,50.4,5.8,R,KD,700,{al:'center'})}
- else if(k==='c'){const C=PC[i],I='#4F4643',top=c.k?6:19;box(0,0,86,60,'#FFFDF8','#DDD5C8',.18);box(0,0,86,top,C);g.fillStyle=C;for(let j=0;j<12;j++){g.beginPath();g.ellipse(X(3.58+j*7.167),Y(top),3.1*S,2.6*S,0,0,7);g.fill()}
-  if(c.k==='cover'){tx(c.t,43,18.3,20,I,ZM,700,{al:'center',max:74});art(k,c);f.name?tx(f.name,25,52,10,I,ZM,700,{al:'center',max:20}):0;ln(15,54.7,35,54.7,I);tx('へ',36,52.3,9,I,ZM,700);tx(f.from,55,52,10,I,ZM,700,{al:'center',max:20});ln(45,54.7,65,54.7,I);tx('より',66,52.3,9,I,ZM,700);return}
-  if(c.k==='rule'){tx(c.t,43,15.5,14,I,ZM,700,{al:'center',max:74});tx(bl(c.b),11,25.5,9,I,ZM,700,{lh:1.6,wrap:67,h:32});return}
-  if(c.t)tx(c.t,7,10.2,18,'#fff',ZM,700,{max:72});else{box(7,4,56,12,'#fff',null,0,1.6);tx('券',65,10.2,18,'#fff',ZM,700)}
-  if(c.b)tx(c.b,8,28.5,9.5,I,ZM,700,{lh:1.5,wrap:44,h:22});else for(const y of[32,39,46])ln(8,y,50,y,I,.2);
-  art(k,c);tx(`No.${String(i-1).padStart(2,0)}　1回`,8,52.6,7.5,I,ZM,700);tx('つかったら',73.5,52.6,7.5,I,ZM,700,{al:'right'});box(75,50.5,4,4,null,C,.42)}
+  if(c.k==='cover'){if(U.ft!=='m'){tx(c.t,53,c.b?10.5:14,c.b?15:17,R,KD,700,{al:'center',max:54});if(c.b)tx(c.b,53,18,11,R,KD,700,{al:'center',max:54});art(k,c);foot(U.ft,f,27,79,51.5,I,KD,700);return}
+   tx(c.t,53,11,11,R,KD,700,{al:'center',max:54});tx(f.m||'',40,22,28,I,KD,700,{al:'center',max:20});if(!f.m)ln(31,27.5,49,27.5,I,.35);tx('か月',51,22,24,I,KD,700);art(k,c);tx(f.date?f.date+' 発行':'20　　 .　　 .　　 発行',53,53,8.5,I,KD,400,{al:'center',max:54});return}
+  if(c.k==='rule'){tx(c.t,53,10.5,14,R,KD,700,{al:'center',max:52});let y=20.5;if(U.nm){tx('・これは',26,20.5,8.3,I,KD,400);f.name?tx(f.name,49.5,20.5,9.5,I,KD,700,{al:'center',max:20}):ln(39.5,22.5,59.5,22.5,I);tx('専用の券です',61,20.5,8.3,I,KD,400);y=26}tx(bl(c.b),26,y,8.3,I,KD,400,{lh:1.6,wrap:54,h:54-y});return}
+  tx(No,27,8,8,R,KD,700);tx(kd?'1かい つかえるよ':'1回かぎり有効',81,8,8,R,KD,700,{al:'right'});
+  if(c.t)tx(c.t,27,17,17,I,KD,700,{max:54});else{ln(27,21,kd?69:73,21,I);tx(kd?'けん':'券',kd?70:74.5,17,17,I,KD,700,{max:11})}ln(27,23.5,81,23.5,R,.25,1);
+  if(c.b)tx(c.b,27,28.5,8.5,I,KD,400,{lh:1.6,wrap:34,h:26,fit:1});else for(const y of[33,40,47])ln(27,y,59,y,I,.2);
+  art(k,c);g.beginPath();g.arc(X(70.5),Y(49),6.3*S,0,7);g.strokeStyle=R;g.lineWidth=.32*S;g.setLineDash([1.2*S,.8*S]);g.stroke();g.setLineDash([]);if(kd)tx('つかった',70.5,49,5.8,R,KD,700,{al:'center'});else{tx('使用',70.5,47.6,5.8,R,KD,700,{al:'center'});tx('スタンプ',70.5,50.4,5.8,R,KD,700,{al:'center'})}}
+ else if(s==='c'){const C=PC[i%8],I='#4F4643',top=c.k?6:19;box(0,0,86,60,'#FFFDF8','#DDD5C8',.18);box(0,0,86,top,C);g.fillStyle=C;for(let j=0;j<12;j++){g.beginPath();g.ellipse(X(3.58+j*7.167),Y(top),3.1*S,2.6*S,0,0,7);g.fill()}
+  if(c.k==='cover'){tx(c.t,43,c.b?14.5:18.3,20,I,ZM,700,{al:'center',max:74});if(c.b)tx(c.b,43,21.5,11,I,ZM,700,{al:'center',max:60});art(k,c);foot(U.ft,f,15,71,52.2,I,ZM,700);return}
+  if(c.k==='rule'){tx(c.t,43,15.5,14,I,ZM,700,{al:'center',max:74});tx(bl(ruleText(k,c,f)),11,25.5,9,I,ZM,700,{lh:1.6,wrap:67,h:32});return}
+  if(c.t)tx(c.t,7,10.2,18,'#fff',ZM,700,{max:72});else{box(7,4,kd?52:56,12,'#fff',null,0,1.6);tx(kd?'けん':'券',kd?61:65,10.2,18,'#fff',ZM,700)}
+  if(c.b)tx(c.b,8,28.5,9.5,I,ZM,700,{lh:1.5,wrap:44,h:22,fit:1});else for(const y of[32,39,46])ln(8,y,50,y,I,.2);
+  art(k,c);tx(No+(kd?'　1かい':'　1回'),8,52.6,7.5,I,ZM,700);tx('つかったら',73.5,52.6,7.5,I,ZM,700,{al:'right'});box(75,50.5,4,4,null,C,.42)}
  else{const Cr='#FFF6E0';box(0,0,127,89,'#2F5D50');box(7,7,113,75,null,Cr,.6);box(8.6,8.6,109.8,71.8,null,Cr,.2);g.fillStyle=Cr;for(const[x,y,r]of[[17,18,.8],[111,17,1],[105,26,.6],[27,32,.6],[13,43,.6],[116,46,.7]]){g.beginPath();g.arc(X(x),Y(y),r*S,0,7);g.fill()}
   tx(f.h||'Merry Christmas',63.5,18,17,Cr,LL,400,{al:'center',max:80});if(c.t)tx(c.t,63.5,31.5,36,Cr,MR,800,{al:'center',max:92});else{box(20,24,70,15,Cr,null,0,2);tx('券',92,31.8,34,Cr,MR,800)}
   if(c.b)tx(c.b,16,47,11,Cr,MR,500,{lh:1.5,wrap:56,h:23});else for(const y of[50,58,66])ln(16,y,70,y,Cr);
@@ -177,28 +209,47 @@ const got=new Set;async function fonts(){const a=[...need].filter(x=>!got.has(x)
 let db;const idb=new Promise(r=>{try{const o=indexedDB.open('onegai',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onsuccess=()=>r(db=o.result);o.onerror=()=>r(null)}catch{r(null)}});
 const put=(k,v)=>{try{db?.transaction('s','readwrite').objectStore('s').put(v,k)}catch{}};
 const get=k=>new Promise(r=>{try{const q=db.transaction('s').objectStore('s').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch{r()}});
-let tm;const keep=()=>{clearTimeout(tm);tm=setTimeout(()=>put('st',{st,cur,sel}),200)};
+let tm;const keep=()=>{clearTimeout(tm);tm=setTimeout(()=>put('st2',{st,cur,sel,step,way}),200)};
 const mark=t=>{if(t&&t===busy)return;busy=t||'';hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()};
 // ---- 画面
 const pic=(id,u)=>new Promise((r,j)=>{const m=new Image;m.onload=()=>{pics[id]=m;r(m)};m.onerror=j;m.src=u});
-let rq;const paint=all=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(async()=>{const go=()=>{pc($('big'),cur,sel,cur==="d"||cur==="p"?14:20);const h=$('th').children;for(let i=0;i<h.length;i++)if(all||i===sel)pc(h[i].firstChild,cur,i,cur==='d'?3:4)};go();if(await fonts()){all=true;go()}})};
-const C=()=>st[cur].c[sel],N=(i,c)=>c.k==='full'?(T[cur].L?'L判の券':`${i+1}枚目`):c.k==='cover'?'表紙':c.k==='rule'?'注意書き':c.t||`券 ${i+1}`;
+// 画面に出ている券を描く。書体が届いたら描きなおす
+let rq;const frame=f=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(async()=>{f();if(await fonts())f(true)})};
+const paint=all=>frame(re=>{all||=re;pc($('big'),cur,sel,big1(cur)?14:20);const h=$('th').children;for(let i=0;i<h.length;i++)if(all||i===sel)pc(h[i].firstChild,cur,i,4)});
+const C=()=>st[cur].c[sel],N=(i,c)=>c.k==='full'?(big1(cur)?'L判の券':`${i+1}枚目`):c.k==='cover'?'表紙':c.k==='rule'?'注意書き':c.t||`券 ${i+1}`;
 const FL={t:'券の名前',b:'説明',name:'相手の名前',from:'あなたの名前',date:'日付',m:'何か月記念？',h:'上の英語'};
-function fields(){const c=C(),k=cur;if(c.k==='full')return[];if(k==='d')return['t','b','date','h'];if(c.k==='cover')return k==='a'?['t','b','date']:k==='b'?['m','date','t']:['t','name','from'];if(c.k==='rule')return'ckh'.includes(k)?['t','b']:['name','t','b'];return['t','b']}
+function fields(){const c=C(),t=use(cur);if(c.k==='full')return[];if(how(cur)==='d')return['t','b','date','h'];if(c.k==='cover')return['t','b',...{date:['date'],m:['m','date'],names:['name','from']}[t.ft]];if(c.k==='rule')return t.nm?['name','t','b']:['t','b'];return['t','b']}
+// ---- 手順 1:用途 2:デザインかカスタム 3:編集
+const DN=()=>how(cur)==='o'?'1枚ずつカスタム':how(cur)==='L'?'L判に1枚':how(cur)==='d'?'L判カード':DS[st[cur].d][0];
+function nav(){$('nv').innerHTML=[['用途',step>1?use(cur).n:'選ぶ'],['作り方',step>2?DN():'選ぶ'],['仕上げ','編集・印刷']].map(([a,b],i)=>`<button data-p="${i+1}"${i+1===step?' aria-current="step"':''}${i+1>step?' disabled':''}><small>${i+1}. ${a}</small><span>${b}</span></button>`).join('')}
+const cv='<canvas></canvas>';
+function go(n,push=true){step=n;$('msg').textContent='';if(push)try{history.pushState({p:n},'')}catch{}
+ $('p1').hidden=n!==1;$('p2').hidden=n!==2;$('in').hidden=$('bar').hidden=n!==3;nav();keep();scrollTo(0,0);
+ if(n===1)uses();else if(n===2)ways();else ref();if(push&&n<3)$('p'+n).querySelector('h2').focus({preventScroll:true})}
+addEventListener('popstate',e=>go(Math.min(e.state?.p||1,3),false));
+function uses(){$('us').innerHTML=Object.entries(T).map(([u,t])=>`<button data-u="${u}">${cv}<span><b>${t.n}</b><small>${t.s}</small></span></button>`).join('');
+ frame(()=>{for(const b of $('us').children)pc(b.firstChild,b.dataset.u+'-t',0,7)})}
+$('us').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u;if(cur[0]!==u){cur=u+'-t';sel=0;way='t'}pj(cur);go(2)};
+function ways(){const u=cur[0],k=u+'-t',p=pj(k);for(const b of $('wy').children)b.setAttribute('aria-pressed',b.dataset.w===way);
+ $('ds').innerHTML=way==='t'?Object.entries(DS).map(([d,[n,s]])=>`<button data-d="${d}" aria-pressed="${how(cur)==='t'&&p.d===d}"><span class="duo">${cv}${cv}</span><span><b>${n}</b><small>${s}</small></span></button>`).join('')+(u==='x'?`<button data-k="d" aria-pressed="${how(cur)==='d'}">${cv}<span><b>L判カード</b><small>写真用紙に大きく1枚</small></span></button>`:'')
+  :[['o','カードサイズ','1枚ごとに別の画像を入れる。A4に8枚ずつ並べて刷る'],['L','L判に1枚','写真用紙に大きく1枚だけ刷る']].map(([m,n,s])=>`<button data-k="${m}" aria-pressed="${how(cur)===m}">${m==='o'?`<span class="duo">${cv}${cv}</span>`:cv}<span><b>${n}</b><small>${s}</small></span></button>`).join('');
+ frame(()=>{const d0=p.d;for(const b of $('ds').children){const c=b.querySelectorAll('canvas');if(b.dataset.d){p.d=b.dataset.d;pc(c[0],k,0,6);pc(c[1],k,2,6)}else{const q=u+'-'+b.dataset.k;pc(c[0],q,0,6);if(c[1])pc(c[1],q,1,6)}}p.d=d0})}
+$('wy').onclick=e=>{const b=e.target.closest('button');if(b){way=b.dataset.w;keep();ways()}};
+$('ds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const u=cur[0],m=b.dataset.k||'t',k=u+'-'+m;pj(k);if(k!==cur){cur=k;sel=0}if(b.dataset.d&&st[k].d!==b.dataset.d){mark();st[k].d=b.dataset.d}busy='';go(3)};
+$('nv').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.p!==step)go(+b.dataset.p)};
+// 枚数。A4の1枚分（8枚）ずつ増やす
+$('cnt').onclick=e=>{const b=e.target.closest('button');if(!b)return;mark();st[cur].n=+b.dataset.c;sel=Math.min(sel,st[cur].n-1);ref()};
 function ui(full=true){const c=C(),a=c.art,r=slot(cur,c);
- for(const b of $('tp').children){const y=b.dataset.k===cur;b.setAttribute('aria-pressed',y);if(y&&full)$('tp').scrollLeft=b.offsetLeft-$('tp').offsetLeft-60}
- if(full){$('th').innerHTML=st[cur].c.map((_,i)=>`<button data-i="${i}"><canvas></canvas></button>`).join('');$('th').hidden=T[cur].L;
+ if(full){$('th').innerHTML=st[cur].c.slice(0,st[cur].n).map((_,i)=>`<button data-i="${i}"><canvas></canvas></button>`).join('');$('th').hidden=$('cnt').hidden=big1(cur);for(const b of $('cnt').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.c===st[cur].n);
   $('fd').innerHTML=fields().map(f=>{const l=f==='t'&&c.k?'見出し':f==='b'&&c.k==='cover'?'2行目':FL[f];return `<label for="f-${f}">${l}${f==='b'&&c.k!=='cover'?`<textarea id="f-${f}" data-f="${f}"></textarea>`:`<input type="text" id="f-${f}" data-f="${f}">`}</label>`}).join('');
   for(const e of $('fd').querySelectorAll('[data-f]')){const f=e.dataset.f;e.value=(f==='t'||f==='b'?c[f]:st[cur].f[f])||'';if(!c.k&&(f==='t'||f==='b'))e.placeholder='空にすると手書き用の欄になります';if(['name','from','date','m'].includes(f))e.placeholder='空なら手書き用に空けます'}}
  [...$('th').children].forEach((b,i)=>{b.setAttribute('aria-current',i===sel);b.setAttribute('aria-label',N(i,st[cur].c[i]))});
- $('pt').textContent=N(sel,c);$('art').hidden=!r;const im=a?.k==='img';$('adj').hidden=!im;const fu=c.k==='full';$('cw').hidden=$('sh').hidden=fu;$('sf').hidden=$('tip').hidden=$('rm').hidden=!fu;$('fd').hidden=fu;$('file').multiple=cur==='o';
- if(fu)$('tip').textContent=T[cur].L?'横127×縦89mm（1500×1051px）で作るとぴったりです。写真用紙はふちが少し切れるので、文字は端から5mm以上内側に。':'横86×縦60mm（1720×1200px）で作るとぴったりです。文字は端から3mm以上内側に。何枚かまとめて選べます。';$('up').textContent=im?'別の画像にかえる':fu?'デザイン画像を入れる':'写真・イラストを入れる';
+ $('pt').textContent=N(sel,c);$('art').hidden=!r;const im=a?.k==='img';$('adj').hidden=!im;const fu=c.k==='full';$('cw').hidden=$('sh').hidden=fu;$('sf').hidden=$('tip').hidden=$('rm').hidden=!fu;$('fd').hidden=fu;$('file').multiple=how(cur)==='o';
+ if(fu)$('tip').textContent=big1(cur)?'横127×縦89mm（1500×1051px）で作るとぴったりです。写真用紙はふちが少し切れるので、文字は端から5mm以上内側に。':'横86×縦60mm（1720×1200px）で作るとぴったりです。文字は端から3mm以上内側に。何枚かまとめて選ぶと、空いている券に順番に入ります。';$('up').textContent=im?'別の画像にかえる':fu?'デザイン画像を入れる':'写真・イラストを入れる';
  if(im){for(const b of document.querySelectorAll('#sh button,#sf [data-s]'))b.setAttribute('aria-pressed',b.dataset.s===a.s);$('z').min=a.s==='free'||a.s==='fit'?.4:1;for(const v of'zxy')$(v).value=a[v]}
  for(const b of $('cats').children)b.setAttribute('aria-pressed',a?.k==='cat'&&a.n==b.dataset.n);
- $('all').hidden=T[cur].L;$('hint').textContent=!r?'この券には画像の枠がありません':im?'画像をなぞると位置を動かせます':fu?'券を押すと画像を選べます':'絵のところを押すと画像を選べます';$('big').style.touchAction=im?'none':'auto';$('undo').disabled=!hist.length}
+ $('all').hidden=big1(cur);$('hint').textContent=!r?'この券には画像の枠がありません':im?'画像をなぞると位置を動かせます':fu?'券を押すと画像を選べます':'絵のところを押すと画像を選べます';$('big').style.touchAction=im?'none':'auto';$('undo').disabled=!hist.length}
 const ref=(full=true)=>{ui(full);paint(full);keep()};
-$('tp').innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}">${v.n}</button>`).join('');
-$('tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('msg').textContent='';cur=b.dataset.k;sel=T[cur].L||cur==='w'||cur==='o'?0:2;busy='';ref()};
 $('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('msg').textContent='';sel=+b.dataset.i;busy='';const s=$('th').scrollLeft;ref();$('th').scrollLeft=s;$('th').children[sel].focus({preventScroll:true})};
 $('fd').oninput=e=>{const f=e.target.dataset.f;mark('f'+cur+sel+f);(f==='t'||f==='b'?C():st[cur].f)[f]=e.target.value;ui(false);paint(!'tb'.includes(f));keep()};
 $('cats').innerHTML=Object.keys(CATS).map(n=>`<button data-n="${n}" aria-label="白ねこ ${n}"><img alt="" src="${CATS[n]}"></button>`).join('');
@@ -212,21 +263,21 @@ async function load(file,full){const u=URL.createObjectURL(file);try{const m=awa
   const t=document.createElement('canvas');t.width=t.height=40;const y=t.getContext('2d');y.drawImage(v,0,0,40,40);const d=y.getImageData(0,0,40,40).data;let cl=0;for(let i=3;i<d.length;i+=4)if(d[i]<200)cl++;const tr=cl>40;
   if(full&&v.height>v.width)v=turn(v);
   return{id:await store(v,tr||(full&&file.type==='image/png')),tr}}finally{URL.revokeObjectURL(u);delete pics.tmp}}
-async function add(files){files=[...files];if(!files.length)return;const K=cur,I=sel,own=T[K].own,L=st[K].c;let to=[I];if(K==='o')for(let i=1;i<8;i++){const j=(I+i)%8;if(!L[j].art)to.push(j)}
- const use=files.slice(0,to.length),done=[];let bad=0;$('msg').textContent='読みこんでいます…';
- for(const f of use)try{done.push(await load(f,own))}catch{bad++}
- if(done.length){mark();done.forEach((a,i)=>st[K].c[to[i]].art={k:'img',id:a.id,z:1,x:0,y:0,s:own?fitOf(K,pics[a.id]):a.tr?'free':'round'})}
- const fit=own&&done.some((a,i)=>st[K].c[to[i]].art.s==='fit');
- $('msg').textContent=[bad&&'開けない画像がありました。JPEGかPNGの画像で試してください。',own&&files.length>use.length&&`空いている券の数だけ入れました（${use.length}枚）。`,fit&&'券と縦横の比率が違うので、全体が見えるように入れました。「券いっぱいに」にすると余白がなくなります。'].filter(Boolean).join(' ');ref(false);if(done.length>1)paint(true)}
+async function add(files){files=[...files];if(!files.length)return;const K=cur,I=sel,ow=own(K),P=st[K],L=P.c;let to=[I],n0=P.n;if(how(K)==='o'){for(let i=1;i<P.n;i++){const j=(I+i)%P.n;if(!L[j].art)to.push(j)}while(to.length<files.length&&n0<24){for(let j=n0;j<n0+8;j++)if(!L[j].art)to.push(j);n0+=8}}
+ const fs=files.slice(0,to.length),done=[];let bad=0;$('msg').textContent='読みこんでいます…';
+ for(const f of fs)try{done.push(await load(f,ow))}catch{bad++}
+ if(done.length){mark();if(fs.length>1&&to[fs.length-1]>=P.n)P.n=n0;done.forEach((a,i)=>st[K].c[to[i]].art={k:'img',id:a.id,z:1,x:0,y:0,s:ow?fitOf(K,pics[a.id]):a.tr?'free':'round'})}
+ const fit=ow&&done.some((a,i)=>st[K].c[to[i]].art.s==='fit');
+ $('msg').textContent=[bad&&'開けない画像がありました。JPEGかPNGの画像で試してください。',ow&&files.length>fs.length&&`空いている券の数だけ入れました（${fs.length}枚）。`,fit&&'券と縦横の比率が違うので、全体が見えるように入れました。「券いっぱいに」にすると余白がなくなります。'].filter(Boolean).join(' ');ref(done.length>1)}
 $('file').onchange=e=>{const f=[...e.target.files];e.target.value='';add(f)};
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(f.length&&slot(cur,C()))add(f)});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(f.length&&step===3&&slot(cur,C()))add(f)});
 $('sh').onclick=e=>{const b=e.target.closest('button');if(!b)return;mark();const a=C().art;a.s=b.dataset.s;a.z=1;a.x=a.y=0;ref(false)};
 $('sf').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=C().art,p=pics[a.id];let id=a.id,s=b.dataset.s;if(b.dataset.r){const v=document.createElement('canvas');v.width=p.width;v.height=p.height;v.getContext('2d').drawImage(p,0,0);id=await store(turn(v),imgs[a.id]?.startsWith('data:image/png'));s=fitOf(cur,pics[id])}mark();Object.assign(a,{id,s,z:1,x:0,y:0});$('msg').textContent='';ref(false)};
 $('rm').onclick=()=>{mark();C().art=null;$('msg').textContent='';ref(false)};
 for(const v of'zxy')$(v).oninput=e=>{mark('s'+cur+sel+v);C().art[v]=+e.target.value;paint();keep()};
 $('all').onclick=()=>{mark();const a=C().art;for(const c of st[cur].c)if(slot(cur,c))c.art={...a};ref();$('msg').textContent='全部の券に入れました。';setTimeout(()=>$('msg').textContent='',2500)};
-$('undo').onclick=()=>{if(hist.length){st=JSON.parse(hist.pop());busy='';ref()}};
-$('rs').onclick=()=>{mark();st[cur]=fresh(cur);ref()};
+$('undo').onclick=()=>{if(hist.length){st=JSON.parse(hist.pop());pj(cur);sel=Math.min(sel,st[cur].n-1);busy='';nav();ref()}};
+$('rs').onclick=()=>{mark();const d=st[cur].d,n=st[cur].n;st[cur]={...fresh(cur),n};if(d)st[cur].d=d;ref()};
 let dr;const at=e=>{const b=$('big').getBoundingClientRect(),[w]=size(cur),m=w/b.width;return[(e.clientX-b.left)*m,(e.clientY-b.top)*m]},hit=p=>{const r=slot(cur,C());return r&&p[0]>=r[0]&&p[0]<=r[0]+r[2]&&p[1]>=r[1]&&p[1]<=r[1]+r[3]};
 $('big').onpointerdown=e=>{const p=at(e);if(C().art?.k==='img'&&hit(p)){mark();dr={p,x:C().art.x,y:C().art.y};$('big').setPointerCapture(e.pointerId)}};
 $('big').onpointermove=e=>{if(!dr)return;const p=at(e),a=C().art,r=slot(cur,C()),P=pics[a.id],fr=a.s==='free'||a.s==='fit',D=Math.min(r[2],r[3]),w=a.s==='circle'?D:r[2],h=a.s==='circle'?D:r[3],q=(fr?Math.min:Math.max)(w/P.width,h/P.height)*a.z,cl=v=>Math.max(-1,Math.min(1,v)),mx=Math.abs(P.width*q-w)/2||(fr?w/3:0),my=Math.abs(P.height*q-h)/2||(fr?h/3:0);if(mx>.01)a.x=cl(dr.x+(p[0]-dr.p[0])/mx);if(my>.01)a.y=cl(dr.y+(p[1]-dr.p[1])/my);$('x').value=a.x;$('y').value=a.y;paint();keep()};
@@ -234,25 +285,38 @@ $('big').onpointerup=$('big').onpointercancel=()=>dr=null;
 $('big').onclick=e=>{if(C().art?.k!=='img'&&hit(at(e)))$('file').click()};
 // ---- 印刷用ファイル
 const blob=(cv,t,q)=>new Promise(r=>cv.toBlob(r,t,q));
-async function pdf(jpg,w,h){const e=new TextEncoder,b=new Uint8Array(await jpg.arrayBuffer()),P=[],off=[];let n=0;const w_=x=>{const u=typeof x==='string'?e.encode(x):x;P.push(u);n+=u.length},ob=(i,s)=>{off[i]=n;w_(`${i} 0 obj\n${s}\nendobj\n`)},A='595.276 841.89',c=`q ${A.replace(' ',' 0 0 ')} 0 0 cm /I Do Q`;
- w_('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');ob(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${A}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>`);ob(4,`<</Length ${c.length}>>stream\n${c}\nendstream`);
- off[5]=n;w_(`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`);w_(b);w_('\nendstream\nendobj\n');const x=n;w_('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(P,{type:'application/pdf'})}
-let res,dls=null,ou;
-async function make(){const k=cur,v=document.createElement('canvas');const go=()=>{if(T[k].L){v.width=1500;v.height=1052;on(v,1500/127,0,0);draw(k,0)}else{v.width=2480;v.height=3508;const s=2480/210;on(v,s,0,0);g.fillStyle='#fff';g.fillRect(0,0,2480,3508);for(let i=0;i<8;i++){OX=17+(i%2)*90;OY=22.5+(i>>1)*64;draw(k,i);if(T[k].own&&st[k].c[i].art)for(const[x,d]of[[0,-1],[86,1]])for(const[y,e]of[[0,-1],[60,1]]){ln(x,y+e*.4,x,y+e*1.7,'#999',.15);ln(x+d*.4,y,x+d*1.7,y,'#999',.15)}}}};
- pr=true;try{go();await fonts();go()}finally{pr=false}const j=await blob(v,'image/jpeg',.93);res={j,p:T[k].L?null:await pdf(j,v.width,v.height),n:'onegai-ken-'+{a:'birthday',w:'blank',b:'kinenbi',c:'family',k:'otetsudai',h:'gohoubi',d:'xmas',o:'original',p:'original-L'}[k]};if(ou)URL.revokeObjectURL(ou);ou=URL.createObjectURL(j);$('out').src=ou;
- $('dt').textContent=T[k].L?'L判の画像ができました':'A4に8枚のシートができました';$('s1').hidden=!dls||!res.p;$('s2').hidden=!dls;
- $('how').innerHTML=(T[k].L?['画像を保存する','ネットプリントのアプリで、写真（L判）として登録する','コンビニのコピー機で番号を入れて刷る']:['PDFか画像を保存する','ネットプリントのアプリで、A4・カラーとして登録する','コンビニのコピー機で番号を入れて刷り、券のふちで切る']).map(x=>`<li>${x}</li>`).join('');$('dm').textContent='';$('dl').showModal()}
-$('mk').onclick=async()=>{if(T[cur].own&&!st[cur].c.some(c=>c.art)){$('msg').textContent='先にデザイン画像を入れてください。';$('up').focus();return}$('mk').disabled=true;$('mk').textContent='作っています…';try{await make()}catch{$('msg').textContent='ファイルを作れませんでした。もう一度押してください。'}$('mk').disabled=false;$('mk').textContent='印刷用ファイルを作る'};
-const save=async(b,x)=>{try{await dls.save({filename:res.n+x,data:b});$('dm').textContent=dls===web?'保存を始めました。出てこないときは、上の画像を長押しして保存してください。':'保存しました。'}catch{$('dm').textContent='保存されませんでした。上の画像を長押しして保存する方法もあります。'}};
-$('s1').onclick=()=>save(res.p,'.pdf');$('s2').onclick=()=>save(res.j,'.jpg');$('cl').onclick=()=>$('dl').close();
+async function pdf(jpgs,w,h){const e=new TextEncoder,P=[],off=[],N=jpgs.length;let n=0;const w_=x=>{const u=typeof x==='string'?e.encode(x):x;P.push(u);n+=u.length},ob=(i,s)=>{off[i]=n;w_(`${i} 0 obj\n${s}\nendobj\n`)},A='595.276 841.89',c=`q ${A.replace(' ',' 0 0 ')} 0 0 cm /I Do Q`;
+ w_('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,`<</Type/Pages/Kids[${jpgs.map((_,i)=>`${4+i*2} 0 R`).join(' ')}]/Count ${N}>>`);ob(3,`<</Length ${c.length}>>stream\n${c}\nendstream`);
+ for(let i=0;i<N;i++){const a=4+i*2,b=new Uint8Array(await jpgs[i].arrayBuffer());ob(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${A}]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents 3 0 R>>`);
+  off[a+1]=n;w_(`${a+1} 0 obj\n<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`);w_(b);w_('\nendstream\nendobj\n')}
+ const x=n;w_(`xref\n0 ${off.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${off.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(P,{type:'application/pdf'})}
+let res,dls=null,ou=[];
+async function make(){const k=cur,L=big1(k),c=st[k].c,v=document.createElement('canvas'),pg=[],js=[];
+ // 画像が1枚も入っていないページは刷らない
+ for(let i=0;i<(L?1:st[k].n/8);i++)if(!own(k)||c.slice(i*8,i*8+8).some(c=>c.art))pg.push(i);
+ pr=true;try{for(const q of pg){const go=()=>{if(L){v.width=1500;v.height=1052;on(v,1500/127,0,0);draw(k,0);return}v.width=2480;v.height=3508;on(v,2480/210,0,0);g.fillStyle='#fff';g.fillRect(0,0,2480,3508);for(let i=0;i<8;i++){OX=17+(i%2)*90;OY=22.5+(i>>1)*64;draw(k,q*8+i);if(own(k)&&c[q*8+i].art)for(const[x,d]of[[0,-1],[86,1]])for(const[y,e]of[[0,-1],[60,1]]){ln(x,y+e*.4,x,y+e*1.7,'#999',.15);ln(x+d*.4,y,x+d*1.7,y,'#999',.15)}}};
+  go();if(await fonts())go();js.push(await blob(v,'image/jpeg',.93))}}finally{pr=false}
+ res={j:js,p:L?null:await pdf(js,v.width,v.height),n:'onegai-ken-'+{a:'birthday',b:'kinenbi',c:'family',k:'otetsudai',h:'gohoubi',x:'xmas',w:'blank'}[k[0]]+(own(k)?'-original':'')+(L?'-L':'')};v.width=v.height=0;
+ ou.forEach(u=>URL.revokeObjectURL(u));ou=js.map(j=>URL.createObjectURL(j));$('out').innerHTML=ou.map((u,i)=>`<img src="${u}" alt="印刷用の見本 ${i+1}">`).join('');const n=js.length;
+ $('dt').textContent=L?'L判の画像ができました':`A4 ${n}枚分のシートができました`;$('s1').hidden=!dls||!res.p;$('s2').hidden=!dls;
+ $('how').innerHTML=(L?['画像を保存する','ネットプリントのアプリで、写真（L判）として登録する','コンビニのコピー機で番号を入れて刷る']:[n>1?`PDFを保存する（${n}ページ入り）`:'PDFか画像を保存する','ネットプリントのアプリで、A4・カラーとして登録する','コンビニのコピー機で番号を入れて刷り、券のふちで切る']).map(x=>`<li>${x}</li>`).join('');$('dm').textContent='';$('dl').showModal()}
+$('mk').onclick=async()=>{if(own(cur)&&!st[cur].c.some(c=>c.art)){$('msg').textContent='先にデザイン画像を入れてください。';$('up').focus();return}$('mk').disabled=true;$('mk').textContent='作っています…';try{await make()}catch{$('msg').textContent='ファイルを作れませんでした。もう一度押してください。'}$('mk').disabled=false;$('mk').textContent='印刷用ファイルを作る'};
+const save=async a=>{try{if(dls===web)await web.save(a);else for(const f of a)await dls.save(f);$('dm').textContent=dls===web?'保存を始めました。出てこないときは、上の画像を長押しして保存してください。':'保存しました。'}catch{$('dm').textContent='保存されませんでした。上の画像を長押しして保存する方法もあります。'}};
+$('s1').onclick=()=>save([{filename:res.n+'.pdf',data:res.p}]);$('s2').onclick=()=>save(res.j.map((j,i,a)=>({filename:res.n+(a.length>1?'-'+(i+1):'')+'.jpg',data:j})));$('cl').onclick=()=>$('dl').close();
 // Claudeの外（GitHub Pagesなど）ではブラウザの保存を使う。スマホの画像は共有メニューから写真に入れられる
-const web={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});
- if(data.type==='image/jpeg'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw e}
- const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+const web={save:async a=>{const fs=a.map(({filename,data})=>new File([data],filename,{type:data.type}));
+ if(fs[0].type==='image/jpeg'&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:fs}))try{await navigator.share({files:fs});return}catch(e){if(e.name==='AbortError')throw e}
+ for(const f of fs){const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);if(fs.length>1)await new Promise(r=>setTimeout(r,400))}}};
 if(!window.claude?.use)dls=web;else window.claude.use('downloads').then(d=>{dls=d;if(d&&res){$('s1').hidden=!res.p;$('s2').hidden=false}}).catch(()=>{});
-(async()=>{await Promise.allSettled(Object.keys(CATS).map(n=>pic('c'+n,CATS[n])));await idb;const s=db&&await get('st');
- if(s?.st){for(const k in T)if(s.st[k]?.c?.length===T[k].c.length)st[k]=s.st[k];cur=T[s.cur]?s.cur:'a';sel=st[cur].c[s.sel]?s.sel:0;
+(async()=>{await Promise.allSettled(Object.keys(CATS).map(n=>pic('c'+n,CATS[n])));await idb;let s=db&&await get('st2');
+ if(!s&&db){const o=await get('st');if(o?.st)s=old(o)}
+ if(s?.st){for(const k in s.st)if(/^[abckhxw]-[toLd]$/.test(k)&&s.st[k]?.c?.length===fresh(k).c.length)st[k]=s.st[k];cur=st[s.cur]?s.cur:'a-t';pj(cur);sel=s.sel<st[cur].n?s.sel:0;step=s.step||1;way=s.way||'t';
   for(const k in st)for(const c of st[k].c)if(c.art?.k==='img'&&!pics[c.art.id]){const u=await get('i'+c.art.id);try{await pic(c.art.id,u);imgs[c.art.id]=u}catch{c.art=c.k==='full'?null:{k:'cat',n:1}}}}
- ref()})();
+ pj(cur);try{history.replaceState({p:step},'')}catch{}go(step,false)})();
+// 前の版（用途と作り方が分かれる前）で作りかけたものを引きつぐ
+function old(o){const m={a:'a-t',b:'b-t',c:'c-t',k:'k-t',h:'h-t',w:'w-t',o:'w-o',p:'w-L',d:'x-d'},r={st:{},step:1},E=x=>JSON.stringify(x.map(c=>[c.k,c.t,c.b,c.art]));
+ for(const a in m){const v=o.st[a],k=m[a],n=fresh(k);if(!v?.c)continue;const N=v.c.length,w=how(k)==='o'?v.c.some(c=>c.art):E(v.c)!==E(n.c.slice(0,N))&&!(('kh'.includes(a))&&E(v.c.filter((_,i)=>i!==1))===E(n.c.slice(0,N).filter((_,i)=>i!==1)))||Object.keys(v.f||{}).some(x=>v.f[x]&&v.f[x]!==n.f[x]);if(!w)continue;
+  v.c.forEach((c,i)=>n.c[i]=c.k==='full'?{...n.c[i],art:c.art}:c);n.f=v.f||{};if(n.c.length>8)n.n=8;r.st[k]=n;if(o.cur===a){r.cur=k;r.sel=o.sel;r.step=3;r.way=own(k)?'o':'t'}}
+ return r}
 }
 </script></body></html>
